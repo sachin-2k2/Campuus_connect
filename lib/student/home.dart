@@ -1,6 +1,8 @@
+import 'package:campusconnect/student/bookhistory.dart';
 import 'package:campusconnect/student/canteen.dart';
 import 'package:campusconnect/student/complaint.dart';
 import 'package:campusconnect/student/feedback.dart';
+import 'package:campusconnect/student/login.dart';
 import 'package:campusconnect/student/viewbus.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
@@ -154,7 +156,7 @@ class _Student_HomeState extends State<Student_Home> {
                             ),
                             SizedBox(width: 5),
                             Text(
-                              'Book Canteen',
+                              'Canteen',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
@@ -208,31 +210,35 @@ class _Student_HomeState extends State<Student_Home> {
                         ),
                       ),
                     ),
-                    Container(
-                      height: 100,
-                      width: 120,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 16.0),
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.logout_outlined,
-                              size: 30,
-                              color: const Color.fromARGB(255, 238, 28, 28),
-                            ),
-                            SizedBox(width: 5),
-                            Text(
-                              'LOGOUT',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
+                    GestureDetector(onTap: () {
+                      // Navigator.push(context, MaterialPageRoute(builder: (context) => Booking_History(),));
+                    },
+                      child: Container(
+                        height: 100,
+                        width: 120,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 16.0),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.logout_outlined,
+                                size: 30,
+                                color: const Color.fromARGB(255, 238, 28, 28),
                               ),
-                            ),
-                          ],
+                              SizedBox(width: 5),
+                              Text(
+                                'LOGOUT',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

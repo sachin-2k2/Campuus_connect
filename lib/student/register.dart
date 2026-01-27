@@ -18,8 +18,8 @@ TextEditingController Ad_no = TextEditingController();
 TextEditingController Age = TextEditingController();
 final formkey = GlobalKey<FormState>();
 final Dio dio = Dio();
-final baseurl = 'http://192.168.1.45:5000';
-
+final baseurl = 'http://192.168.1.68:5000';
+  
 Future<void> std_reg(context) async {
   try {
     final response = await dio.post(
@@ -42,28 +42,6 @@ Future<void> std_reg(context) async {
         MaterialPageRoute(builder: (context) => Student_login()),
       );
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: const [
-              Icon(Icons.check_circle, color: Colors.white),
-              SizedBox(width: 10),
-              Text(
-                'Registration completed successfully!',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ],
-          ),
-          backgroundColor: Colors.green.shade600,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.all(15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          duration: const Duration(seconds: 3),
-          elevation: 6,
-        ),
-      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -77,14 +55,7 @@ Future<void> std_reg(context) async {
               ),
             ],
           ),
-          backgroundColor: Colors.red.shade700,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.all(15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          duration: const Duration(seconds: 3),
-          elevation: 6,
+ 
         ),
       );
     }

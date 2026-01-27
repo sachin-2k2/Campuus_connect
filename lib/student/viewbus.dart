@@ -1,5 +1,6 @@
 import 'package:campusconnect/student/login.dart';
 import 'package:campusconnect/student/register.dart';
+import 'package:campusconnect/student/trackbus.dart';
 import 'package:flutter/material.dart';
 
 class View_bus extends StatefulWidget {
@@ -11,7 +12,6 @@ class View_bus extends StatefulWidget {
 
 List<dynamic> buses = [];
 Set<int> bookedBusIds = {};
-
 
 class _View_busState extends State<View_bus> {
   Future<void> get_buses(context) async {
@@ -32,45 +32,46 @@ class _View_busState extends State<View_bus> {
       print(e);
     }
   }
-Future<void> book_bus(int busid, context) async {
-  try {
-    final response = await dio.post(
-      '$baseurl/Bus_Booking_API/$loginid',
-      data: {'Busid': busid},
-    );
 
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      setState(() {
-        bookedBusIds.add(busid); // mark bus as requested
-      });
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(
-            children: const [
-              Icon(Icons.check_circle, color: Colors.white),
-              SizedBox(width: 10),
-              Text(
-                'Book request sent',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ],
-          ),
-          backgroundColor: Colors.green,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.all(15),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          duration: const Duration(seconds: 3),
-          elevation: 6,
-        ),
+  Future<void> book_bus(int busid, context) async {
+    try {
+      final response = await dio.post(
+        '$baseurl/Bus_Booking_API/$loginid',
+        data: {'Busid': busid},
       );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        setState(() {
+          bookedBusIds.add(busid); // mark bus as requested
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Row(
+              children: const [
+                Icon(Icons.check_circle, color: Colors.white),
+                SizedBox(width: 10),
+                Text(
+                  'Book request sent',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
+            backgroundColor: Colors.green,
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.all(15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            duration: const Duration(seconds: 3),
+            elevation: 6,
+          ),
+        );
+      }
+    } catch (e) {
+      print(e);
     }
-  } catch (e) {
-    print(e);
   }
-}
 
   @override
   void initState() {
@@ -135,34 +136,47 @@ Future<void> book_bus(int busid, context) async {
                               SizedBox(height: 10),
                             ],
                           ),
-                          trailing:  bookedBusIds.contains(buses[index]['id'])
-    ? Container(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: Colors.grey,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Text(
-          'Requested',
-          style: TextStyle(color: Colors.white),
-        ),
-      )
-    : TextButton(
-        onPressed: () {
-          book_bus(buses[index]['id'], context);
-        },
-        style: TextButton.styleFrom(
-          backgroundColor: const Color.fromARGB(255, 70, 136, 190),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        child: Text(
-          'Book',
-          style: TextStyle(color: Colors.white),
-        ),
-      ),
-
+                          trailing: bookedBusIds.contains(buses[index]['id'])
+                              ? Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    'Requested',
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                )
+                              : TextButton(
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            Track_Bus(bid: buses[index]['id']),
+                                      ),
+                                    );
+                                  },
+                                  style: TextButton.styleFrom(
+                                    backgroundColor: const Color.fromARGB(
+                                      255,
+                                      70,
+                                      136,
+                                      190,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'Track Bus',
+                                    style: TextStyle(color: Colors.white),
+                                  ),
+                                ),
                         ),
                       ),
                     );

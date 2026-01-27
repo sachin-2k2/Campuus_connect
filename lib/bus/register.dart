@@ -21,7 +21,7 @@ Future<void> std_reg(context) async {
       "$baseurl/User_API",
       data: {
         'Name': dname.text,
-      ''
+      
         'Password':password.text,
         
       },
